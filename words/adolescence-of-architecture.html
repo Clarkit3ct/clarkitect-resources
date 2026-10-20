@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Adolescence of Architecture — Clarkitect</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-section: #111111;
+    --bg-card: #1a1a1a;
+    --text: #e8e8e8;
+    --text-muted: #888888;
+    --text-dim: #555555;
+    --accent: #c9a96e;
+    --accent-dim: rgba(201, 169, 110, 0.15);
+    --accent-glow: rgba(201, 169, 110, 0.08);
+    --red: #c0392b;
+    --green: #27ae60;
+    --blue: #5dade2;
+    --border: #222222;
+    --max-w: 720px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.75;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(201, 169, 110, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(201, 169, 110, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-byline {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-byline span {
+    color: var(--text-muted);
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  .scroll-cue .arrow {
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--text-dim), transparent);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 6rem 2rem;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-wide {
+    max-width: 900px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    margin-bottom: 2rem;
+    line-height: 1.25;
+  }
+
+  .section h3 {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .section p {
+    margin-bottom: 1.5rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .section p strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .section p.muted {
+    color: var(--text-muted);
+  }
+
+  /* ── DIVIDERS ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  .divider-accent {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-dim), var(--accent), var(--accent-dim), transparent);
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  /* ── STAT BLOCKS ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-card .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 2px solid var(--accent);
+    padding: 1.5rem 0 1.5rem 2rem;
+    margin: 2.5rem 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .pull-quote .attr {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── COMPARISON BLOCKS ── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  @media (max-width: 600px) {
+    .compare { grid-template-columns: 1fr; }
+  }
+
+  .compare-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+  }
+
+  .compare-card.old {
+    border-color: var(--text-dim);
+  }
+
+  .compare-card.new {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--bg-card), var(--accent-glow));
+  }
+
+  .compare-card .card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .compare-card.new .card-label {
+    color: var(--accent);
+  }
+
+  .compare-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .compare-card ul li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding: 0.35rem 0;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .compare-card.new ul li {
+    color: var(--text);
+  }
+
+  /* ── STACK TABLE ── */
+  .stack-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .stack-table th {
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  .stack-table td {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .stack-table td:first-child {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .stack-table td:last-child {
+    text-align: right;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .stack-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-top: 2px solid var(--accent);
+    font-weight: 500;
+    margin-top: -1px;
+  }
+
+  .stack-total .cost {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  /* ── THE THREE THINGS ── */
+  .three-things {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 2.5rem 0;
+  }
+
+  .thing {
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .thing h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .thing p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── SHIFT BLOCKS ── */
+  .shift-block {
+    margin: 3rem 0;
+    padding: 2.5rem;
+    background: var(--bg-section);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .shift-block .shift-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .shift-block h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+  }
+
+  .shift-block p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .shift-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 8rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    margin-bottom: 2rem;
+    line-height: 1.3;
+  }
+
+  .closing p {
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+  }
+
+  .closing .sig {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .closing .sig strong {
+    color: var(--text-muted);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HIGHLIGHT LINE ── */
+  .highlight {
+    background: linear-gradient(to right, var(--accent-dim), transparent);
+    padding: 1.25rem 1.5rem;
+    border-radius: 6px;
+    margin: 2rem 0;
+    border-left: 2px solid var(--accent);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .section { padding: 4rem 1.5rem; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .pull-quote { padding-left: 1.25rem; font-size: 1.1rem; }
+    .shift-block { padding: 1.75rem; }
+    .thing { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero">
+  <div class="hero-label">Clarkitect</div>
+  <h1>The Adolescence<br>of <em>Architecture</em></h1>
+  <p class="hero-sub">What happens to the profession when a solo practitioner becomes a country of geniuses?</p>
+  <p class="hero-byline">By <span>Roger Clark</span> &mdash; April 2026</p>
+  <div class="scroll-cue">
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ════════════════════ OPENING ════════════════════ -->
+<div class="divider"></div>
+
+<section class="section">
+  <h3>The Setup</h3>
+  <p>I'm an architect. Not the kind with 200 employees and a glass-walled office in a converted warehouse. The kind with a SketchUp license, an AI stack that costs less than my old Revit subscription, and a conviction that the profession I trained for is about to become unrecognizable.</p>
+  <p>Last month I sat across from another architect. She runs her own firm in a small city in northern Idaho. She'd just turned down a 20-house development project. Not because she couldn't do it. Because the people on the team didn't share her values.</p>
+  <p>She could afford to say no because her overhead is low, her tools are sharp, and she's starting to realize that the old calculus &mdash; take every project, bill every hour, pray for the next one &mdash; doesn't apply anymore.</p>
+  <p>We keep meeting every six weeks. Every time, the same conversation circles: AI is changing everything, but nobody in architecture is naming what it's changing into.</p>
+
+  <div class="highlight">The tools are here. The identity isn't.</div>
+</section>
+
+<div class="divider-accent"></div>
+
+<!-- ════════════════════ THE DATA ════════════════════ -->
+<section class="section section-wide">
+  <h3>The Numbers Nobody's Talking About</h3>
+  <h2>The profession is adopting AI the way teenagers learn things their parents don't understand.</h2>
+  <p class="muted">In private. On their own devices. Without permission.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="number">6%</div>
+      <div class="label">of firms have formally<br>integrated AI (AIA)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">64%</div>
+      <div class="label">of individual architects<br>are experimenting (Chaos/Architizer)</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">73%</div>
+      <div class="label">have experienced<br>professional burnout</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">37%</div>
+      <div class="label">of AE tasks could<br>be automated (Goldman)</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    "The business model of AEC firms, which is based on selling hours, is terminal under this new AI-driven condition."
+    <div class="attr">Eric Cesal</div>
+  </div>
+
+  <p>Burnout peaks at the 8-to-14-year mark. Exactly when you're supposed to be hitting your stride. The model isn't just outdated. It's breaking the people inside it.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════ THE FRAME ════════════════════ -->
+<section class="section">
+  <h3>The Frame</h3>
+  <h2>Two essays that won't leave my head.</h2>
+
+  <p>Dario Amodei, the CEO of Anthropic, wrote two pieces I keep coming back to. In <em>Machines of Loving Grace</em>, he describes what happens if AI goes right: a "compressed 21st century" where a hundred years of progress happens in a decade. In <em>The Adolescence of Technology</em>, he describes the gauntlet we have to run to get there.</p>
+  <p>Neither essay mentions architecture.</p>
+  <p>But architecture is the discipline that should be leading this conversation. We are the original systems integrators. We sit at the intersection of technology, culture, regulation, and physical reality. We translate human intention into built form.</p>
+  <p>That's the skill Amodei says civilization needs to survive its technological adolescence. And the profession that has it &mdash; is stuck in its own.</p>
+</section>
+
+<div class="divider-accent"></div>
+
+<!-- ════════════════════ THREE SHIFTS ════════════════════ -->
+<section class="section section-wide">
+  <h3>Three Shifts</h3>
+  <h2>What architecture is becoming.</h2>
+
+  <div class="shift-block">
+    <div class="shift-num">Shift One</div>
+    <h4>From Monolith to Stack</h4>
+    <div class="compare">
+      <div class="compare-card old">
+        <div class="card-label">The old model</div>
+        <ul>
+          <li>One platform does everything (Revit or die)</li>
+          <li>Mastery = years of platform-specific training</li>
+          <li>The firm is organized around the platform</li>
+          <li>Competitive moat = headcount</li>
+        </ul>
+      </div>
+      <div class="compare-card new">
+        <div class="card-label">What's emerging</div>
+        <ul>
+          <li>A modular stack of best-in-class tools</li>
+          <li>Each tool AI-augmented, orchestrated by one mind</li>
+          <li>The architect is the systems integrator</li>
+          <li>Competitive moat = judgment + vision</li>
+        </ul>
+      </div>
+    </div>
+    <p>This is my actual stack. The whole thing costs about $2,000 a year. A Revit AEC Collection alone costs $3,400.</p>
+    <table class="stack-table">
+      <tr><th>Phase</th><th>Tool</th><th>Annual Cost</th></tr>
+      <tr><td>Programming + code research</td><td>Claude</td><td>~$240</td></tr>
+      <tr><td>Space planning</td><td>Rayon</td><td>~$480</td></tr>
+      <tr><td>3D design</td><td>SketchUp Pro</td><td>~$349</td></tr>
+      <tr><td>AI rendering</td><td>Veras</td><td>~$540</td></tr>
+      <tr><td>Concept visualization</td><td>Midjourney</td><td>~$240</td></tr>
+      <tr><td>Generative floor plans</td><td>Maket AI</td><td>~$348</td></tr>
+    </table>
+    <div class="stack-total">
+      <span>Total annual cost</span>
+      <span class="cost">~$2,197</span>
+    </div>
+    <p>The cost difference isn't the point. The cognitive difference is. I'm not faster at doing the same thing. I'm doing a fundamentally different thing.</p>
+  </div>
+
+  <div class="shift-block">
+    <div class="shift-num">Shift Two</div>
+    <h4>From Service Provider to Architect-Developer</h4>
+    <p>When you can run a site feasibility study in an afternoon, generate massing options before lunch, render them by dinner, and model the financial returns that night &mdash; the question stops being "who hired me?" and becomes "what should I build?"</p>
+    <p>Jonathan Segal, FAIA &mdash; the godfather of architect-led development &mdash; traces his origin to a developer telling him: "Go buy your own piece of dirt and do your own project."</p>
+    <p>What's different now: AI tools collapse the knowledge gap that kept architects dependent on developer clients. The "missing middle" housing gap &mdash; duplexes, triplexes, small multifamily &mdash; is the sweet spot. Projects too small for large developers. Too complex for homeowners. Perfectly sized for an AI-augmented architect.</p>
+  </div>
+
+  <div class="shift-block">
+    <div class="shift-num">Shift Three</div>
+    <h4>From Gatekeeping to Open Practice</h4>
+    <p>The stamp is necessary. It's not sufficient. The real value shifts upstream (vision, ethics, client relationship) and downstream (execution intelligence, systems coordination, adaptive problem-solving). AI handles the middle &mdash; the production grind that used to define "being an architect."</p>
+    <p>The profession can contract &mdash; defend the old gatekeeping, let AI commoditize production, watch the value proposition shrink. Or it can expand &mdash; move upstream into vision and strategy, downstream into development and ownership. Become more essential by being less narrowly defined.</p>
+    <p>Phil Bernstein at Yale built a cognitive hierarchy for this. Lower levels &mdash; remembering, understanding, applying &mdash; are where AI excels. Upper levels &mdash; analyzing, evaluating, creating &mdash; are where human architects earn their keep.</p>
+    <p>Nils Fischer at Zaha Hadid Architects: "Midjourney will not solve the issues of construction and programme." He's right. The generic tools are bad at the hard parts. The hard parts are what architects actually do.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════ THE BOTTLENECK ════════════════════ -->
+<section class="section">
+  <h3>The Bottleneck</h3>
+  <h2>When AI handles production, what's left?</h2>
+
+  <p>Amodei writes about "marginal returns to intelligence." When you flood a system with intelligence, the bottleneck shifts. Intelligence alone doesn't solve everything. It reveals what the actual constraints are.</p>
+  <p>Architecture has its own version of this. When the drawings, the code research, the cost analysis, and the specifications are handled &mdash; three things remain:</p>
+
+  <div class="three-things">
+    <div class="thing">
+      <h4>Design Judgment</h4>
+      <p>The ability to look at a site, a program, a community, a budget, and a set of constraints &mdash; and see the building that should be there. AI can generate options. It cannot see.</p>
+    </div>
+    <div class="thing">
+      <h4>Ethical Clarity</h4>
+      <p>The willingness to say no to projects that don't align. The conviction that architecture shapes lives &mdash; literally shapes the environments where people spend their days &mdash; and that this carries moral weight.</p>
+    </div>
+    <div class="thing">
+      <h4>Client Trust</h4>
+      <p>The relationship that lets a client hand you their life savings, their family's future home, their community's gathering place &mdash; and believe you will honor their intention. AI can produce beautiful renders. It cannot earn trust.</p>
+    </div>
+  </div>
+
+  <p>These are the things that remain when the production grind is automated. They are the things that drew most of us to architecture in the first place &mdash; before we got buried in redlines and RFIs and Revit families.</p>
+
+  <div class="highlight">AI doesn't diminish the architect. It reveals the architect.</div>
+</section>
+
+<div class="divider-accent"></div>
+
+<!-- ════════════════════ THE FRIEND ════════════════════ -->
+<section class="section">
+  <h3>The Real Story</h3>
+  <h2>Pickiness is a strategy.</h2>
+
+  <p>My friend in Idaho &mdash; the one who turned down the 20-house development &mdash; she's becoming this new archetype in real time. She doesn't know it yet. She thinks she's just being picky.</p>
+  <p>But when your overhead is low and your tools are powerful, you can afford to only say yes to projects that align with your values. That's market positioning, not idealism.</p>
+  <p>She and I have started calling our conversations "new age architecture meetups." It started as a joke. I'm not sure it is one anymore.</p>
+
+  <div class="pull-quote">
+    The architects who name this shift will define it. The rest will be defined by it.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════ THE ARCHETYPE ════════════════════ -->
+<section class="section section-wide">
+  <h3>The Emerging Archetype</h3>
+  <h2>The New Age Architect</h2>
+
+  <div class="compare">
+    <div class="compare-card new">
+      <div class="card-label">What they do</div>
+      <ul>
+        <li>Solo or micro-firm, AI-amplified</li>
+        <li>Modular tool stack, not monolithic platform</li>
+        <li>Move between designer, developer, advisor, strategist</li>
+        <li>Choose projects based on alignment</li>
+        <li>Use AI for analysis and production, not for judgment</li>
+        <li>See architecture as environment design</li>
+        <li>Publish, teach, and share</li>
+      </ul>
+    </div>
+    <div class="compare-card old">
+      <div class="card-label">What they don't do</div>
+      <ul>
+        <li>Chase platform certification as moat</li>
+        <li>Define their value by the stamp alone</li>
+        <li>Accept misaligned projects</li>
+        <li>Wait for a firm to give them permission</li>
+        <li>Treat AI as a threat to be resisted</li>
+        <li>Bill by the hour and hope for the best</li>
+        <li>Confuse production speed with design quality</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider-accent"></div>
+
+<!-- ════════════════════ CLOSING ════════════════════ -->
+<section class="closing section">
+  <h2>This essay is unfinished.</h2>
+  <p>It doesn't have an ending yet because the story doesn't have one.</p>
+  <p>Architecture's adolescence is happening now &mdash; in real time, in small firms and solo practices and coffee shop conversations in cities you've never heard of.</p>
+  <p>I'd rather be one of the ones naming it.</p>
+
+  <div class="sig">
+    <strong>Roger Clark</strong>
+    Architect and founder of Clarkitect.<br>
+    A design practice built on the conviction that<br>
+    one mind with the right tools can change the built world.
+  </div>
+</section>
+
+<footer>
+  Clarkitect &mdash; 2026 &mdash; Draft v1
+</footer>
+
+<!-- ════════════════════ SCROLL REVEAL ════════════════════ -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  document.querySelectorAll('.section, .closing').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

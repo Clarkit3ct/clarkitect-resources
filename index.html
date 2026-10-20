@@ -3,110 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clarkitect Resources</title>
-<meta name="description" content="Tools and protocols for designing a life on purpose. From Roger Clark, architect turned systems builder.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>The Clarkitect · Roger Clark</title>
+<meta name="description" content="Roger Clark, architect turned systems builder. Buildings, campuses, tools for a life designed on purpose, and the odd essay, from North Idaho.">
+<!-- META: project=clarkitect | date=2026-10-20 | status=working (preview; DNS not switched) | type=site-home | session=S185-design-skills
+     The set: A-00 Home · A-01 The Practice · A-02 The Tools · A-03 The Words · A-04 About. Decisions in DECISIONS.md. -->
+<link rel="canonical" href="https://the-clarkitect.com/">
+<meta property="og:title" content="The Clarkitect · Roger Clark">
+<meta property="og:description" content="Architect turned systems builder. Buildings, campuses, tools, and the odd essay.">
+<meta property="og:image" content="https://the-clarkitect.com/img/work/elk-niche-inhabited.jpg">
+<meta name="theme-color" content="#f6f4f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4f0'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23161616' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23CA8B63'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#f6f4f0; --ink:#161616; --muted:#6b6b6b; --line:#e0dbd2;
-    --bronze:#CA8B63; --tan:#c5a47e; --card:#fdfcfa;
-    --head:'Khand',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
-    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
-  body::before{content:"";position:fixed;inset:0;background-image:var(--grain);pointer-events:none;z-index:0}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-  header{padding:64px 0 0}
-  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze)}
-  h1{font-family:var(--head);font-weight:600;font-size:clamp(52px,9vw,96px);line-height:.98;text-transform:uppercase;letter-spacing:.01em;margin-top:16px}
-  h1 span{color:var(--bronze)}
-  .lede{margin-top:18px;font-size:18px;color:var(--muted);max-width:52ch}
-  .heroimg{margin-top:40px;position:relative;border:1px solid var(--line);overflow:hidden}
-  .heroimg img{display:block;width:100%;height:auto;transform:scale(1.02);transition:transform 6s ease}
-  .heroimg.in img{transform:scale(1)}
-  .heroimg .cap{position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(22,22,22,.72);padding:6px 12px}
-  main{padding:64px 0 24px}
-  .seclabel{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-  .seclabel .no{font-family:var(--mono);font-size:12px;color:var(--bronze);letter-spacing:.2em}
-  .seclabel h2{font-family:var(--head);font-weight:600;font-size:clamp(28px,4.5vw,40px);text-transform:uppercase;line-height:1}
-  .seclabel .rule{flex:1;height:1px;background:var(--line)}
-  .card{display:block;background:var(--card);border:1px solid var(--line);padding:36px;text-decoration:none;color:inherit;transition:border-color .2s ease, transform .2s ease}
-  a.card:hover{border-color:var(--bronze);transform:translateY(-3px)}
-  .card .num{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--bronze)}
-  .card h3{font-family:var(--head);font-weight:600;font-size:clamp(30px,5vw,44px);text-transform:uppercase;line-height:1;margin:10px 0 12px}
-  .card p{color:var(--muted);max-width:62ch;font-size:16px}
-  .card .go{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--bronze);margin-top:20px;display:inline-block;border-bottom:1px solid var(--bronze);padding-bottom:3px}
-  .soon{margin-top:48px}
-  .soon .card{opacity:.5}
-  .soon .card h3{font-size:clamp(22px,3.5vw,30px)}
-  .about{display:flex;gap:24px;align-items:center;margin-top:64px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .about img{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);flex:none}
-  .about .who{font-family:var(--head);font-weight:600;font-size:24px;text-transform:uppercase;line-height:1.05}
-  .about p{color:var(--muted);font-size:15px;margin-top:4px;max-width:56ch}
-  footer{padding:30px 0 60px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:inherit;text-decoration:none}
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.heroimg img{transform:none;transition:none}}
-  @media(max-width:600px){header{padding:44px 0 0}.card{padding:26px}.about{flex-direction:row}}
-</style>
+<link rel="stylesheet" href="/assets/site.css?v=s185a">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker reveal">The Clarkitect</div>
-      <h1 class="reveal">Resources for a life<br><span>designed on purpose</span></h1>
-      <p class="lede reveal">Protocols, tools, and small structures for architecting the life you actually want. Built with your own hands and the best new instruments.</p>
-      <div class="heroimg reveal"><img src="img/hero-drawing.jpg" alt="Architectural ink drawing, a figure at the vanishing point of an exploding structure" loading="eager"><span class="cap">From the sketchbook · The Clarkitect</span></div>
-    </header>
+<div class="wrap">
 
-    <main>
-      <div class="seclabel reveal"><span class="no">01</span><h2>Start here</h2><span class="rule"></span></div>
-      <a class="card reveal" href="future-self.html">
-        <span class="num">PROTOCOL 01</span>
-        <h3>The Future Self Audio</h3>
-        <p>Write your future life in the third person. Turn it into a news profile someone else reads aloud. Listen every night. The complete protocol, from the writing sit-down to the voice settings, in about an hour of work.</p>
-        <span class="go">READ THE PROTOCOL →</span>
-      </a>
-
-      <div class="soon" style="margin-top:48px">
-        <div class="seclabel reveal"><span class="no">02</span><h2>In the shop</h2><span class="rule"></span></div>
-        <a class="card reveal" href="vision-board.html" style="opacity:1">
-          <span class="num">TOOL 02 · TEASER LIVE</span>
-          <h3>The Vision Board Maker</h3>
-          <p>Ten questions, scenes and feelings instead of goals. You get a drawing set for the life, in your own words, plus the prompts and the full practice instructions. Free, no account.</p>
-          <span class="go">TRY THE TEASER →</span>
-        </a>
-        <a class="card reveal" href="calendar/" style="opacity:1;margin-top:14px">
-          <span class="num">TOOL 03 · FREE PRINT</span>
-          <h3>The Clarity Calendar</h3>
-          <p>The whole year on one wall. Every month is a single row, weekends shaded, holidays marked, with room to write in every day. Grab the ready 2027 PDF, or make your own with your dates printed on it.</p>
-          <span class="go">GET THE CALENDAR →</span>
-        </a>
-        <div class="heroimg reveal" style="margin-top:14px"><img src="img/clarity-calendar-2027.jpg" alt="The 2027 Clarity Calendar: a year-at-a-glance wall calendar, twelve month rows with shaded weekends" loading="lazy"><span class="cap">One sheet · 48 × 36 · every day of 2027</span></div>
-        <div class="heroimg reveal" style="margin-top:14px"><img src="img/workbench-night.jpg" alt="Ink drawing: a workbench under a lamp at night, sketches pinned to the wall, a porch light through the window" loading="lazy"><span class="cap">The shop, after hours</span></div>
-      </div>
-
-      <div class="about reveal">
-        <img src="img/rc.png" alt="Roger Clark">
-        <div>
-          <div class="who">Roger Clark</div>
-          <p>Architect turned systems builder. I design environments, physical, digital, and mental, that shape what happens inside them.</p>
-        </div>
-      </div>
-    </main>
-
-    <footer>
-      <span>© Roger Clark · The Clarkitect</span>
-      <span>Built by hand, amplified by AI · <a href="audios/">AUDIOS</a> · <a href="clarkfam/">✦</a></span>
-    </footer>
+  <div class="tb" role="group" aria-label="Title block">
+    <div><b>Sheet</b><span class="sheet">The Clarkitect<small>A-00 · Home</small></span></div>
+    <div><b>Set</b><span>Five sheets: the practice, the tools, the words, about</span></div>
+    <div><b>Drawn by</b><span>Roger Clark, architect turned systems builder</span></div>
+    <div><b>Issue</b><span>October 2026 · rev A</span></div>
   </div>
-<script>
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal,.heroimg').forEach(el=>io.observe(el));
-</script>
+  <nav class="idx" aria-label="Sheet index">
+    <a href="/"><b>A-00</b> Home</a>
+    <a href="/work/"><b>A-01</b> The Practice</a>
+    <a href="/tools/"><b>A-02</b> The Tools</a>
+    <a href="/words/"><b>A-03</b> The Words</a>
+    <a href="/about/"><b>A-04</b> About</a>
+  </nav>
+
+  <header class="hero">
+    <figure class="draw">
+      <sketch-draw src="/assets/draw/oculus.json" ink="/assets/draw/oculus-ink.png" mode="play" speed="1" aria-label="Roger's first sketch of Elk House: a flat-roofed box with a glowing oculus, among pines, in marker and ink"></sketch-draw>
+      <figcaption class="cap">Elk House, the first sketch · March 2022 · Roger's hand</figcaption>
+    </figure>
+    <h1 class="line reveal">Environments that shape what happens <em>inside them.</em></h1>
+    <p class="sub reveal">Roger Clark. Architect by training, systems thinker by nature. Buildings, campuses, small tools for a life designed on purpose, and the odd essay, from the far north of Idaho.</p>
+    <div class="mark reveal"><i></i>Space · System · Story</div>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="k">The set</div>
+      <h2 class="reveal">Three sheets to open</h2>
+      <div class="doors">
+        <a class="door reveal" href="/work/">
+          <img src="/img/work/elk-niche-inhabited.jpg" alt="A person reclining in a carved oval niche with a terracotta cushion inside Elk House" width="1800" height="1350" loading="lazy">
+          <div class="b"><div class="k">A-01</div><h3>The Practice</h3><p>Buildings and campuses: Elk House, the Sieja compound, Sable Farms, a collection of saunas. Drawn, built, inhabited.</p></div>
+        </a>
+        <a class="door reveal" href="/tools/">
+          <img src="/img/clarity-calendar-2027.jpg" alt="The 2027 Clarity Calendar, a year on one sheet" width="1600" height="1200" loading="lazy">
+          <div class="b"><div class="k">A-02</div><h3>The Tools</h3><p>Protocols and instruments for a life designed on purpose: the Future Self Audio, the Vision Board Maker, the Clarity Calendar.</p></div>
+        </a>
+        <a class="door reveal" href="/words/">
+          <img src="/img/work/sieja-sketch-shroud.jpg" alt="A hand-drawn window detail sketch with a title block" width="1800" height="1350" loading="lazy">
+          <div class="b"><div class="k">A-03</div><h3>The Words</h3><p>Essays on what architecture becomes next, and the Blueprint: lil sketches around big ideas.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="k">Lately</div>
+      <h2 class="reveal">Recent sheets</h2>
+      <div class="ledger reveal">
+        <a href="https://www.sable-farms.com/invest" rel="noopener"><span class="d">2026 · 10</span><span class="t">Sable Farms<small>The investor front door for a 40-acre farm campus in Bonners Ferry: the plan draws itself, the buildings carry their marks.</small></span><span class="w">sable-farms.com</span></a>
+        <a href="https://www.sable-farms.com/review/sketch-lab" rel="noopener"><span class="d">2026 · 09</span><span class="t">The Sketch Lab<small>Eight studies of drawings that draw themselves, from the real ink on the page.</small></span><span class="w">review page</span></a>
+        <a href="/calendar/"><span class="d">2026 · 08</span><span class="t">The 2027 Clarity Calendar<small>The whole year on one wall. A free print, or make your own with your dates on it.</small></span><span class="w">tool 03</span></a>
+        <a href="/words/adolescence-of-architecture.html"><span class="d">2026 · 04</span><span class="t">The Adolescence of Architecture<small>What happens to the profession when a solo practitioner becomes a country of geniuses.</small></span><span class="w">essay</span></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="k">The Blueprint</div>
+      <h2 class="reveal">Lil sketches around big ideas</h2>
+      <p class="lede reveal">A newsletter, coming back on Substack: one small drawing and one idea at a time, on designing a life, a building, or a business on purpose.</p>
+      <div class="actions reveal"><a class="btn" href="https://theclarkitect.substack.com/" rel="noopener">Read on Substack</a><a class="btn ghost" href="/about/">About Roger</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>© <span data-year>2026</span> Roger Clark · The Clarkitect · Montana | Idaho</span>
+      <span><a href="https://theclarkitect.substack.com/" rel="noopener">Substack</a> · <a href="https://www.instagram.com/the_clarkitect" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/roger-clark-30a2a0b0" rel="noopener">LinkedIn</a> · <a href="https://x.com/_TheClarkitect" rel="noopener">X</a> · <a href="https://clarkcreativegroup.com" rel="noopener">Clark Creative Group</a></span>
+      <span>Built by hand, amplified by AI · clarkitect.eth · <a href="/audios/">Audios</a> · <a href="/clarkfam/">✦</a></span>
+    </div>
+  </footer>
+</div>
+<script src="/assets/sketch-draw.js?v=s185a"></script>
+<script src="/assets/site.js?v=s185a"></script>
 </body>
 </html>

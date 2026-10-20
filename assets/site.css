@@ -1,0 +1,140 @@
+/* the-clarkitect.com · site.css · S185, 2026-10-20
+   The tokens are the resources site's own (Khand · Inter · JetBrains Mono · paper · ink · bronze), so
+   /tools, /calendar and the rest stay in the family. The structure is a drawing set: a title block
+   on every sheet, the sheet index as the nav, plates between measures of text. The floor from
+   builders-hub RULES §13 is met here: 16px body, nothing under 11px, 44px targets, visible focus,
+   reduced motion honoured, images as sized files. See DECISIONS.md. */
+:root{
+  --bg:#f6f4f0; --ink:#161616; --muted:#5f5b55; --line:#e0dbd2; --line-2:#cfc8bb;
+  --bronze:#CA8B63; --bronze-ink:#8f5a36; --tan:#c5a47e; --card:#fdfcfa;
+  --head:'Khand',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  --wrap:1120px; --measure:68ch;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background-image:var(--grain);pointer-events:none;z-index:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bronze-ink);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.sr{position:absolute;left:-9999px}
+
+/* the title block: every sheet opens with it */
+.tb{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border:1px solid var(--ink);background:var(--card);margin-top:22px}
+.tb > div{padding:10px 12px;border-right:1px solid var(--line-2);min-height:62px}
+.tb > div:last-child{border-right:0}
+.tb b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:4px}
+.tb span{display:block;font-size:15px;line-height:1.3}
+.tb .sheet{font-family:var(--head);font-weight:600;font-size:22px;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.tb .sheet small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--bronze-ink);margin-top:5px;font-weight:500}
+@media(max-width:760px){.tb{grid-template-columns:1fr 1fr}.tb > div:nth-child(2){border-right:0}}
+
+/* the sheet index: the nav */
+.idx{display:flex;flex-wrap:wrap;gap:0 26px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+.idx a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.idx a b{font-weight:500;color:var(--ink)}
+.idx a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--bronze)}
+.idx a:hover{color:var(--ink)}
+
+/* type */
+h1{font-family:var(--head);font-weight:600;text-transform:uppercase;line-height:.96;letter-spacing:.01em;font-size:clamp(44px,7.4vw,92px)}
+h1 em{font-style:normal;color:var(--bronze-ink)}
+h2{font-family:var(--head);font-weight:600;text-transform:uppercase;line-height:1;font-size:clamp(30px,4.2vw,46px)}
+h3{font-family:var(--head);font-weight:600;text-transform:uppercase;line-height:1.05;font-size:clamp(24px,3vw,32px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:var(--measure);color:var(--ink)}
+p{max-width:var(--measure)}
+.muted{color:var(--muted)}
+.measure{max-width:var(--measure)}
+
+/* the hero: the drawing draws itself, then one line */
+.hero{padding:34px 0 0}
+.hero .draw{border:1px solid var(--ink);background:#fbfaf6;position:relative;overflow:hidden}
+.hero .draw sketch-draw{display:block;width:100%}
+.hero .draw .cap{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:rgba(251,250,246,.85);padding:4px 8px}
+.hero .line{margin-top:28px;max-width:30ch}
+.hero .sub{margin-top:14px;font-size:17px;color:var(--muted);max-width:52ch}
+.hero .mark{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-ink)}
+.hero .mark i{display:inline-block;width:28px;height:1px;background:var(--bronze)}
+
+/* sections: a measure of text, then a plate */
+.sec{padding-top:clamp(56px,8vw,96px)}
+.sec .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-ink);font-weight:500}
+.sec h2{margin-top:10px}
+.sec .lede{margin-top:16px}
+.sec p + p{margin-top:14px}
+.rule{height:1px;background:var(--ink);margin:0 0 18px}
+
+/* plates */
+.plate{margin-top:26px;border:1px solid var(--ink);background:var(--card)}
+.plate img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.plate.tall img{aspect-ratio:4/5}
+.plate.wide img{aspect-ratio:16/9}
+.plate figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line-2);font-size:14px;line-height:1.45;color:var(--ink)}
+.plate figcaption .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.plates .plate{margin-top:0}
+.plates.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.plates,.plates.three{grid-template-columns:1fr}}
+
+/* the three doors on the home sheet: plates, not cards */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.door{display:block;text-decoration:none;border:1px solid var(--ink);background:var(--card);transition:transform .2s ease}
+.door:hover{transform:translateY(-2px)}
+.door img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--ink)}
+.door .b{padding:14px 14px 16px}
+.door .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-ink);font-weight:500}
+.door h3{margin-top:6px}
+.door p{margin-top:8px;font-size:15px;color:var(--muted)}
+@media(max-width:760px){.doors{grid-template-columns:1fr}}
+
+/* lately: a short ledger, not a feed */
+.ledger{margin-top:22px;border-top:1px solid var(--ink)}
+.ledger a{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
+.ledger a:hover .t{color:var(--bronze-ink)}
+.ledger .d{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ledger .t{font-family:var(--head);font-weight:600;font-size:22px;text-transform:uppercase;line-height:1}
+.ledger .t small{display:block;font-family:var(--body);font-weight:400;font-size:15px;text-transform:none;color:var(--muted);margin-top:4px}
+.ledger .w{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:600px){.ledger a{grid-template-columns:1fr}}
+
+/* numbered lists where the number is real (the philosophies, the sheet index) */
+.ten{counter-reset:n;margin-top:22px;border-top:1px solid var(--ink)}
+.ten li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ten li::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--bronze-ink);padding-top:6px}
+.ten b{display:block;font-family:var(--head);font-weight:600;font-size:24px;text-transform:uppercase;line-height:1}
+.ten p{margin-top:6px;font-size:15.5px;color:var(--ink)}
+
+/* the codex: five lines, set large */
+.codex{margin-top:22px;display:grid;gap:14px}
+.codex div{font-family:var(--head);font-weight:500;font-size:clamp(22px,2.8vw,30px);line-height:1.1;text-transform:uppercase;padding-left:18px;border-left:2px solid var(--bronze)}
+
+/* the one action */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink)}
+.btn:hover{background:var(--bronze-ink);border-color:var(--bronze-ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--card);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* about */
+.bio{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(20px,4vw,48px);align-items:start;margin-top:26px}
+.bio .plate{margin-top:0}
+.bio .plate img{aspect-ratio:4/5;object-position:top}
+@media(max-width:760px){.bio{grid-template-columns:1fr}}
+.facts{margin-top:18px;border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;padding-top:3px}
+
+/* footer */
+footer{margin-top:clamp(64px,9vw,110px);padding:16px 0 56px;border-top:1px solid var(--ink)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+footer a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--ink)}
+
+/* motion: a fade only; the drawing is the one authored moment */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.door{transition:none}.door:hover{transform:none}}
+@media print{body::before{display:none}.idx,footer{display:none}}
